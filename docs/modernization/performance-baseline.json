@@ -1,0 +1,40 @@
+{
+  "label": "before-modernization",
+  "timestamp_utc": "2026-12-17T13:10:16Z",
+  "python": "3.14.0",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "benchmarks": {
+    "sop_retrieval": {
+      "runs": 200,
+      "median_ms": 1.501,
+      "mean_ms": 1.689,
+      "p95_ms": 2.628,
+      "min_ms": 1.102,
+      "max_ms": 24.252
+    },
+    "graph_compose_reply": {
+      "runs": 100,
+      "median_ms": 2.404,
+      "mean_ms": 2.527,
+      "p95_ms": 3.865,
+      "min_ms": 1.867,
+      "max_ms": 5.287
+    },
+    "graph_compile": {
+      "runs": 30,
+      "median_ms": 23.982,
+      "mean_ms": 23.899,
+      "p95_ms": 25.993,
+      "min_ms": 20.878,
+      "max_ms": 35.149
+    },
+    "webhook_in_process": {
+      "runs": 80,
+      "median_ms": 8.533,
+      "mean_ms": 9.954,
+      "p95_ms": 10.93,
+      "min_ms": 6.2,
+      "max_ms": 105.172
+    }
+  }
+}

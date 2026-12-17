@@ -1,0 +1,59 @@
+# Keep secrets and local state out of the Docker build context.
+# Without this file, `COPY . .` in the Dockerfile would bake `.env`,
+# the local virtualenv and runtime data into the image layers.
+
+# Secrets / local configuration
+.env
+.env.*
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Virtual environments and Python caches
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# VCS and CI metadata
+.git/
+.gitignore
+.github/
+
+# Documentation, tests and diagrams are not needed at runtime.
+# knowledge_base/sop.md is runtime data and must stay in the context.
+docs/
+tests/
+New/
+*.md
+!knowledge_base/sop.md
+!requirements*.txt
+
+# Runtime data, generated artifacts and logs
+academy_sop.txt
+executive_report_preview.html
+*.log
+logs/
+*.db
+*.sqlite
+*.sqlite3
+*.tmp
+*.bak
+
+# Tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# OS / IDE noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

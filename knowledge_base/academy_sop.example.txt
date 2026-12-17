@@ -1,0 +1,32 @@
+# academy_sop.example.txt
+#
+# TEMPLATE ONLY - contains no real academy policy.
+#
+# The application treats `academy_sop.txt` (project root) as a mutable policy
+# store: approved human-in-the-loop answers are appended to it at runtime by
+# `hitl/cli_manager.append_to_sop_file` and `hitl/controller.append_to_sop_file`.
+# Because that file accumulates operational data, the real file is gitignored
+# and excluded from Docker images.
+#
+# To enable the campaign/HITL SOP features locally:
+#   copy academy_sop.example.txt academy_sop.txt
+#
+# The structure below mirrors what the runtime append produces, so the reader
+# (`followup/campaign_agent.load_sop_guidelines`) sees a realistic document.
+
+# Academy Policy (example)
+
+## Tone of voice
+
+Friendly, concise, professional. One question per message. Never invent
+pricing, schedules, or policies.
+
+## Escalation
+
+If a question cannot be answered from approved policy, escalate to a human
+reviewer instead of guessing.
+
+
+### سؤال معتمد جديد (تحديث المشرف):
+- **السؤال:** [مثال] هل توجد فروع حضورية؟
+- **الإجابة المعتمدة:** [مثال] جميع البرامج تُقدَّم أونلاين، ولا توجد فروع حضورية.

@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11 (matches Dockerfile)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+          pip install ruff mypy
+
+      - name: Byte-compile application modules
+        run: |
+          python -m compileall -q convai core_engine analytics integrations webhook hitl followup config.py graph.py llm.py app.py dashboard_app.py run_polling.py read_lead.py
+
+      - name: Lint (scoped, non-blocking for legacy debt)
+        continue-on-error: true
+        run: |
+          ruff check convai tests/unit/test_ai_phase4.py tests/unit/test_security_phase5.py
+
+      - name: Type check (scoped)
+        continue-on-error: true
+        run: |
+          mypy convai --ignore-missing-imports
+
+      - name: Run offline unit tests
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: pytest -q
